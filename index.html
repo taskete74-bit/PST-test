@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PST 성격 강점 검사</title>
+<style>
+  :root {
+    --bg: #f0f7f4;
+    --card: #ffffff;
+    --muted: #789284;
+    --text: #2d3b33;
+    --accent: #88b09b;
+    --accent-hover: #6b8e7b;
+    --border: #d1e0d7;
+  }
+  * { box-sizing: border-box; scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: "Noto Sans KR", sans-serif;
+    background-color: var(--bg); color: var(--text);
+  }
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(240, 247, 244, 0.9);
+    backdrop-filter: blur(10px); border-bottom: 2px solid var(--accent);
+    padding: 10px 0;
+  }
+  .wrap { max-width: 750px; margin: 0 auto; padding: 15px; }
+  h1 { font-size: 24px; margin: 0; color: var(--accent-hover); text-align: center; letter-spacing: -1px; }
+  
+  .intro-card { background: #e6f0eb; border-left: 5px solid var(--accent); padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+  .intro-card p { margin: 5px 0; line-height: 1.6; }
+
+  .progress-container { margin-top: 10px; }
+  .progress-bar { height: 8px; background: #e0eadd; border-radius: 4px; overflow: hidden; }
+  .bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s; }
+  
+  .card {
+    background: var(--card); border-radius: 15px; padding: 25px;
+    margin-bottom: 20px; border: 1px solid var(--border);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+  }
+  
+  .q-item { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+  .q-text { font-size: 18px; font-weight: 500; margin-bottom: 15px; display: block; line-height: 1.4; }
+  .q-no { color: var(--accent); font-weight: bold; margin-right: 8px; }
+  
+  .options { display: flex; justify-content: space-between; gap: 10px; }
+  .opt {
+    flex: 1; padding: 15px 5px; border: 1.5px solid var(--border);
+    border-radius: 12px; text-align: center; cursor: pointer;
+    font-size: 15px; background: #fdfdfd; transition: all 0.2s;
+  }
+  .opt:hover { background: #f0fdf4; border-color: var(--accent); }
+  .opt.selected { background: var(--accent); color: white; border-color: var(--accent); font-weight: bold; }
+
+  button { width: 100%; padding: 18px; border-radius: 12px; border: none; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+  .btn-submit { background: var(--accent); color: white; margin-top: 20px; }
+  .btn-submit:hover { background: var(--accent-hover); }
+
+  #result { display: none; margin-top: 40px; }
+  .score-item { padding: 15px; background: #f9fbf9; border-radius: 10px; margin-bottom: 10px; border: 1px solid #eee; }
+  .domain-desc { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  
+  .analysis-box { background: #fffcf0; border: 2px solid #f3d484; padding: 25px; border-radius: 15px; margin-top: 20px; }
+  .analysis-box h4 { margin-top: 0; color: #8a6d1d; border-bottom: 1px solid #f3d484; padding-bottom: 10px; }
+  
+  .advice-card { background: #f0f4ff; border: 2px solid #bbcfff; padding: 25px; border-radius: 15px; margin-top: 20px; }
+  .advice-card h4 { margin-top: 0; color: #3a5ba0; border-bottom: 1px solid #bbcfff; padding-bottom: 10px; }
+
+  .footer-msg { text-align: center; margin-top: 40px; color: var(--text); font-weight: bold; font-size: 18px; }
+  .disclaimer { 
+    text-align: center; margin-top: 30px; font-size: 12.5px; color: var(--muted); 
+    line-height: 1.8; padding: 20px; border-top: 1px solid #eee; 
+  }
+  .creator-tag { font-weight: bold; color: var(--accent-hover); display: block; margin-bottom: 5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>PST 성격 강점 검사</h1>
+    <div class="progress-container">
+      <div style="font-size: 12px; text-align: right; margin-bottom: 4px;">완료 문항: <span id="progress-txt">0</span> / 80</div>
+      <div class="progress-bar"><div class="bar" id="bar"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro-card">
+    <p><strong>🌟 나의 진정한 강점을 찾아보세요</strong></p>
+    <p>PST(Personality Strengths Test)는 당신이 일상 속에서 발휘하는 핵심 성격 강점을 발견하기 위한 검사입니다.</p>
+    <p style="font-size: 14px; color: #5a7a68; margin-top: 10px;">
+      📍 <strong>1점(전혀 아니다) ~ 5점(매우 그렇다)</strong>로 체크하세요.<br>
+      🛡️ 모든 데이터는 <strong>서버로 전송되지 않고 기기 내에서만 처리</strong>됩니다.
+    </p>
+  </div>
+
+  <div class="card">
+    <input type="text" id="userName" placeholder="이름을 입력해 주세요" style="width:100%; padding:12px; border:1.5px solid var(--border); border-radius:8px; font-size:16px;">
+  </div>
+
+  <div id="question-list"></div>
+
+  <button class="btn-submit" onclick="calculateResult()">분석 결과 보기</button>
+
+  <div id="result">
+    <div class="card">
+      <h2 style="text-align:center; color:var(--accent-hover);">강점 분석 리포트</h2>
+      <div id="result-summary"></div>
+      <div id="top-three-detail"></div>
+      <div id="personalized-advice" class="advice-card"></div>
+      
+      <div class="footer-msg">🎉 모든 검사를 마쳤습니다. 수고하셨습니다!</div>
+      
+      <div class="disclaimer">
+        <span class="creator-tag">제작: PST 성격강점 교육팀 (심리교육 전문가 구성)</span>
+        (본 검사는 하워드 가드너의 다중지능 이론에 기반한 교육용 간이 검사이며,<br>
+        전문적인 임상적 진단을 대체할 수 없습니다.)
+      </div>
+      
+      <button class="btn-submit" onclick="location.reload()" style="background:#ddd; color:#333; margin-top:20px;">다시 검사하기</button>
+    </div>
+  </div>
+</main>
+
+<script>
+const domainInfo = {
+  L: { name: "언어 강점", desc: "언어를 통해 정보를 처리하고 소통하는 능력", detail: "말하기와 글쓰기를 통해 자신의 의사를 명확히 전달하며 설득력이 뛰어납니다. 토론이나 문학 창작 활동을 즐기며, 복잡한 정보를 텍스트로 정리하는 것을 좋아합니다. 작가, 기자, 변호사 등 언어를 주 도구로 사용하는 직업군에서 뛰어난 성과를 보입니다." },
+  M: { name: "논리수학 강점", desc: "논리적 추론 및 체계적인 문제 해결 능력", detail: "사물의 원인과 결과를 분석하고 복잡한 시스템을 이해하는 데 탁월합니다. 과학적 실험이나 데이터를 기반으로 한 합리적 의사결정을 선호합니다. 프로그래머, 과학자, 회계사와 같이 정교한 분석이 필요한 분야에 적합합니다." },
+  S: { name: "시각공간 강점", desc: "시각적 세계를 정확하게 지각하고 형상화하는 능력", detail: "이미지, 색상, 공간적 배치를 파악하며 머릿속으로 입체적인 형상을 그려내는 능력이 좋습니다. 디자인, 건축, 지도 보기 등을 선호하며 시각적인 변화에 민감합니다. 디자이너, 건축가 등 공간 지각력이 필수적인 진로에서 잠재력이 큽니다." },
+  B: { name: "신체운동 강점", desc: "신체를 조절하고 도구를 능숙하게 다루는 능력", detail: "몸의 감각을 세밀하게 조절하며 운동 신경이나 손재주가 남달리 뛰어납니다. 스포츠, 댄스, 정교한 조립 활동을 할 때 최고의 몰입감을 느낍니다. 운동선수, 배우, 외과 의사 등 신체적 통제력이 중요한 직업군에서 두각을 나타냅니다." },
+  U: { name: "음악 강점", desc: "소리, 리듬, 멜로디에 대한 민감성과 표현 능력", detail: "음악의 구조와 리듬을 직관적으로 이해하며 소리를 매개로 한 활동을 즐깁니다. 악기 연주, 작곡 등 창의적 활동에서 행복감을 느끼며 청각적 예민함이 좋습니다. 음악가, 사운드 디자이너 등 소리가 핵심인 진로에 매우 어울립니다." },
+  I: { name: "대인관계 강점", desc: "타인의 감정을 파악하고 적절하게 반응하는 협력 능력", detail: "사람들 사이의 갈등을 중재하고 분위기를 주도하며 공감 능력이 뛰어납니다. 팀 프로젝트나 상담 활동을 선호하며 사람들과 어울려 에너지를 얻습니다. 상담가, 교육자, 영업 전문가와 같이 소통이 핵심인 분야에서 리더십을 발휘합니다." },
+  P: { name: "자기성찰 강점", desc: "자신의 내면을 이해하고 스스로를 다스리는 능력", detail: "자신의 감정과 한계를 명확히 인식하며 독립적인 사고와 행동을 지향합니다. 명상이나 일기를 통해 내면을 돌보는 시간을 즐기며 자신만의 가치관이 뚜렷합니다. 심리학자, 철학자 등 깊은 자기 이해가 필요한 진로에 적합합니다." },
+  N: { name: "자연친화 강점", desc: "자연 현상 관찰 및 생태계와의 교감 능력", detail: "동식물과 자연환경에 대한 애정이 깊고 생태계의 질서를 파악하는 능력이 우수합니다. 야외 활동이나 반려동물 돌보기를 통해 활력을 얻으며 환경 변화에 민감합니다. 수의사, 생물학자, 조경가 등 자연과 밀접한 직업군에서 보람을 느깁니다." }
+};
+
+const rawQuestions = [
+  {d:'L', t:"나는 글쓰기나 이야기 만들기를 좋아한다."}, {d:'L', t:"새로운 단어를 배우는 것이 즐겁다."}, {d:'L', t:"말장난이나 수수께끼를 즐긴다."}, {d:'L', t:"읽은 책이나 들은 이야기에 대해 토론하는 것을 좋아한다."}, {d:'L', t:"다른 사람보다 말을 조리 있게 잘한다는 소리를 듣는다."}, {d:'L', t:"외국어나 다른 언어 학습에 관심이 많다."}, {d:'L', t:"사건이나 사물을 말로 묘사하는 능력이 뛰어나다."}, {d:'L', t:"글의 문맥을 파악하고 이해하는 속도가 빠르다."}, {d:'L', t:"나의 생각이나 감정을 글로 표현하는 것이 편하다."}, {d:'L', t:"유머나 비유를 적절히 섞어 대화하는 것을 즐긴다."},
+  {d:'M', t:"숫자 계산이나 퍼즐 풀기를 좋아한다."}, {d:'M', t:"사물이나 현상의 원인과 결과(인과관계)를 파악하는 것이 재밌다."}, {d:'M', t:"논리적인 추론이나 과학적 실험에 관심이 많다."}, {d:'M', t:"가계부나 용돈 기입장 등 수치를 정리하는 습관이 있다."}, {d:'M', t:"컴퓨터 프로그래밍이나 코딩 원리에 흥미가 있다."}, {d:'M', t:"체계적이고 질서 정연한 것을 선호한다."}, {d:'M', t:"복잡한 문제를 단계별로 나누어 해결하는 것을 잘한다."}, {d:'M', t:"추상적인 개념이나 수식을 다루는 데 거부감이 없다."}, {d:'M', t:"데이터나 통계 자료를 분석하는 것을 좋아한다."}, {d:'M', t:"전략 게임(체스, 바둑 등)에서 수 읽기를 즐긴다."},
+  {d:'S', t:"머릿속으로 장면이나 이미지를 잘 떠올린다."}, {d:'S', t:"지도나 설계도를 보고 길이나 구조를 잘 파악한다."}, {d:'S', t:"그림 그리기, 조각, 디자인 등 시각적 활동을 좋아한다."}, {d:'S', t:"사물의 색상, 모양, 배치에 민감하다."}, {d:'S', t:"사진 찍기나 영상 편집에 흥미가 있다."}, {d:'S', t:"복잡한 퍼즐이나 입체 도형 맞추기를 잘한다."}, {d:'S', t:"가구 배치나 인테리어 바꾸는 것을 즐긴다."}, {d:'S', t:"옷을 입을 때 색상 조화를 잘 맞춘다는 말을 듣는다."}, {d:'S', t:"글보다는 그림이나 도표로 설명하는 것이 이해가 빠르다."}, {d:'S', t:"상상력을 발휘하여 새로운 디자인을 고안하는 것을 좋아한다."},
+  {d:'B', t:"몸을 움직이는 활동(스포츠, 댄스 등)을 즐긴다."}, {d:'B', t:"손재주가 좋아서 무엇인가를 만드는 것을 잘한다."}, {d:'B', t:"말보다는 행동이나 제스처로 표현하는 것이 자연스럽다."}, {d:'B', t:"기계나 도구를 다루는 데 능숙하다."}, {d:'B', t:"가만히 앉아 있기보다 돌아다니며 활동하는 것을 선호한다."}, {d:'B', t:"자전거, 스케이트 등 균형 감각이 필요한 활동을 잘한다."}, {d:'B', t:"연기나 흉내 내기를 통해 감정을 잘 표현한다."}, {d:'B', t:"물건을 분해하고 다시 조립하는 것을 좋아한다."}, {d:'B', t:"운동 경기 규칙을 빨리 습득하고 몸으로 익힌다."}, {d:'B', t:"섬세한 수작업(바느질, 프라모델 등)에 몰입하는 편이다."},
+  {d:'U', t:"노래의 멜로디나 리듬을 잘 기억한다."}, {d:'U', t:"악기 연주나 노래 부르는 것을 좋아한다."}, {d:'U', t:"주변의 작은 소리(새소리, 기계음 등)에도 민감하게 반응한다."}, {d:'U', t:"음악을 들을 때 악기 소리를 구분해서 들을 수 있다."}, {d:'U', t:"작곡이나 작사, 편곡 등에 흥미가 있다."}, {d:'U', t:"공부나 일을 할 때 배경 음악이 있으면 능률이 오른다."}, {d:'U', t:"자신만의 리듬을 타거나 박자를 맞추는 습관이 있다."}, {d:'U', t:"새로운 노래를 한두 번 듣고 금방 따라 부른다."}, {d:'U', t:"음악의 분위기나 감정 변화를 잘 느낀다."}, {d:'U', t:"박자감이 좋아서 춤이나 악기 리듬을 잘 맞춘다."},
+  {d:'I', t:"다른 사람의 기분이나 감정을 잘 파악한다."}, {d:'I', t:"처음 만나는 사람과도 금방 대화를 이어간다."}, {d:'I', t:"친구나 동료 사이에서 갈등이 생기면 중재하는 역할을 한다."}, {d:'I', t:"모임이나 단체 활동에서 리더십을 발휘하는 편이다."}, {d:'I', t:"고민이 있는 친구가 나에게 상담을 자주 요청한다."}, {d:'I', t:"협력하여 결과를 만들어내는 팀 프로젝트를 선호한다."}, {d:'I', t:"타인의 장점을 잘 찾아내고 칭찬해준다."}, {d:'I', t:"눈치가 빠르고 분위기를 잘 살핀다는 말을 듣는다."}, {d:'I', t:"사람들과 어울려 대화하며 에너지를 얻는다."}, {d:'I', t:"상대방의 의도나 숨은 뜻을 잘 이해한다."},
+  {d:'P', t:"나의 장점과 단점을 스스로 잘 알고 있다."}, {d:'P', t:"혼자서 조용히 생각하거나 명상하는 시간을 즐긴다."}, {d:'P', t:"자신만의 목표를 세우고 계획적으로 실천하려 노력한다."}, {d:'P', t:"나의 감정 상태 객관적으로 바라보려 노력한다."}, {d:'P', t:"일기를 쓰거나 하루를 되돌아보는 습관이 있다."}, {d:'P', t:"남의 시선보다 나의 가치관과 소신이 더 중요하다."}, {d:'P', t:"자신의 실수를 반성하고 개선하려는 의지가 강하다."}, {d:'P', t:"어려운 상황에서도 평정심을 유지하려고 노력한다."}, {d:'P', t:"인생의 의미나 철학적인 질문에 대해 생각하기를 좋아한다."}, {d:'P', t:"독립적으로 일을 처리하는 것을 선호한다."},
+  {d:'N', t:"동식물을 기르거나 관찰하는 것을 좋아한다."}, {d:'N', t:"자연 풍경(산, 바다, 하늘 등)을 보는 것에서 평온함을 느낀다."}, {d:'N', t:"날씨나 계절의 변화를 민감하게 감지한다."}, {d:'N', t:"등산, 캠핑 등 야외 활동을 즐긴다."}, {d:'N', t:"환경 보호나 생태계 문제에 관심이 많다."}, {d:'N', t:"여러 종류의 생물 이름을 잘 기억하거나 분류하기를 좋아한다."}, {d:'N', t:"동물과 교감하는 능력이 좋다는 소리를 듣는다."}, {d:'N', t:"도시보다는 자연에 가까운 환경을 선호한다."}, {d:'N', t:"별자리 관측이나 지질 조사 등에 흥미가 있다."}, {d:'N', t:"식물을 잘 키우는 재주(Green thumb)가 있다."}
+];
+
+let answers = {};
+const shuffledQuestions = [...rawQuestions].sort(() => Math.random() - 0.5);
+
+function init() {
+  const container = document.getElementById('question-list');
+  shuffledQuestions.forEach((q, idx) => {
+    const qId = `q${idx}`;
+    const qDiv = document.createElement('div');
+    qDiv.className = 'card q-item';
+    qDiv.innerHTML = `
+      <span class="q-text"><span class="q-no">${idx + 1}.</span> ${q.t}</span>
+      <div class="options">
+        ${[1,2,3,4,5].map(v => `<div class="opt" data-qid="${qId}" onclick="selectOpt('${qId}', ${v}, '${q.d}')">${v}</div>`).join('')}
+      </div>
+    `;
+    container.appendChild(qDiv);
+  });
+}
+
+window.selectOpt = (qId, val, domain) => {
+  answers[qId] = { val, domain };
+  const opts = document.querySelectorAll(`.opt[data-qid="${qId}"]`);
+  opts.forEach(o => o.classList.remove('selected'));
+  event.target.classList.add('selected');
+  updateProgress();
+};
+
+function updateProgress() {
+  const done = Object.keys(answers).length;
+  document.getElementById('progress-txt').innerText = done;
+  document.getElementById('bar').style.width = (done / 80 * 100) + '%';
+}
+
+function calculateResult() {
+  if (Object.keys(answers).length < 80) {
+    alert(`아직 모든 문항에 응답하지 않았습니다.`);
+    return;
+  }
+
+  const scores = {};
+  Object.keys(domainInfo).forEach(d => scores[d] = 0);
+  Object.values(answers).forEach(a => scores[a.domain] += a.val);
+
+  const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+  document.getElementById('result').style.display = 'block';
+  
+  const summary = document.getElementById('result-summary');
+  summary.innerHTML = `<h3>지능별 기초 분석</h3>`;
+  sorted.forEach(([code, score]) => {
+    summary.innerHTML += `
+      <div class="score-item">
+        <strong>${domainInfo[code].name}</strong>: ${score}점
+        <div class="domain-desc">${domainInfo[code].desc}</div>
+      </div>
+    `;
+  });
+
+  const detail = document.getElementById('top-three-detail');
+  detail.innerHTML = `<h3>💡 상위 3대 핵심 강점 상세 분석</h3>`;
+  sorted.slice(0, 3).forEach(([code, score], idx) => {
+    detail.innerHTML += `
+      <div class="analysis-box">
+        <h4>${idx+1}순위 강점: ${domainInfo[code].name}</h4>
+        <p style="line-height:1.7;">${domainInfo[code].detail}</p>
+      </div>
+    `;
+  });
+
+  const advice = document.getElementById('personalized-advice');
+  const topNames = sorted.slice(0, 3).map(x => domainInfo[x[0]].name).join(', ');
+  const lowNames = sorted.slice(-2).reverse().map(x => domainInfo[x[0]].name).join(', ');
+  
+  advice.innerHTML = `
+    <h4>📈 성장을 위한 맞춤 조언</h4>
+    <p style="line-height:1.8;">
+      1. 현재 님의 가장 강력한 자산인 <strong>${topNames}</strong>을(를) 적극적으로 결합하여 일상의 과업을 창의적으로 해결해 보세요.<br>
+      2. 강점 지능을 활용한 활동에 집중할 때 성취감과 몰입을 가장 크게 경험할 수 있으므로, 관련 분야의 학습이나 취미를 지속적으로 확장하시길 권장합니다.<br>
+      3. 한편, 상대적으로 점수가 낮은 <strong>${lowNames}</strong> 영역은 일상에서 의식적인 연습을 통해 보완해 나갈 수 있는 '성장 잠재 영역'입니다.<br>
+      4. 낮은 영역에만 집중하기보다, 자신의 강점을 도구 삼아 약점 영역을 조금씩 건드려보는 방식으로 접근하면 스트레스 없이 균형 있는 성장이 가능합니다.<br>
+      5. 강점은 더 날카롭게 다듬고 잠재 영역은 부드럽게 깨우는 과정을 통해, 더욱 다채로운 능력을 발휘하는 자신을 발견하게 될 것입니다.
+    </p>
+  `;
+  
+  document.getElementById('result').scrollIntoView();
+}
+
+init();
+</script>
+</body>
+</html>
